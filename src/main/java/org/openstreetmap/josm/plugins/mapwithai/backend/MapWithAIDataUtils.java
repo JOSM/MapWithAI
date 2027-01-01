@@ -252,7 +252,7 @@ public final class MapWithAIDataUtils {
      */
     public static ForkJoinPool getForkJoinPool() {
         if (requiresForkJoinPool == null) {
-            requiresForkJoinPool = Utils.isRunningWebStart() || System.getSecurityManager() != null;
+            requiresForkJoinPool = Utils.isRunningWebStart();
         }
         if (requiresForkJoinPool) {
             synchronized (MapWithAIDataUtils.class) {

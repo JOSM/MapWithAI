@@ -186,11 +186,6 @@ public class MapWithAILayerInfo {
             layers.removeIf(i -> i.getUrl().contains("localhost:8111"));
             Collections.sort(layers);
         }
-        // Ensure that the cache is initialized prior to running in the fork join pool
-        // on webstart
-        if (System.getSecurityManager() != null) {
-            Logging.trace("MapWithAI loaded: {0}", ESRISourceReader.SOURCE_CACHE.getClass());
-        }
         loadDefaults(false, MapWithAIDataUtils.getForkJoinPool(), fastFail, listener);
     }
 
