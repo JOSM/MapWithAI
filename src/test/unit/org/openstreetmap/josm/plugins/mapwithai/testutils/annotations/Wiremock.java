@@ -10,6 +10,7 @@ import java.lang.annotation.Target;
 import java.lang.reflect.Field;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.util.Collections;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -30,6 +31,7 @@ import org.openstreetmap.josm.plugins.mapwithai.data.mapwithai.MapWithAILayerInf
 import org.openstreetmap.josm.plugins.mapwithai.spi.preferences.IMapWithAIUrls;
 import org.openstreetmap.josm.plugins.mapwithai.spi.preferences.MapWithAIConfig;
 import org.openstreetmap.josm.plugins.mapwithai.spi.preferences.MapWithAIUrls;
+import org.openstreetmap.josm.spi.preferences.Config;
 import org.openstreetmap.josm.plugins.mapwithai.tools.MapPaintUtils;
 import org.openstreetmap.josm.testutils.annotations.AnnotationUtils;
 import org.openstreetmap.josm.testutils.annotations.BasicPreferences;
@@ -91,9 +93,11 @@ public @interface Wiremock {
         public void beforeAll(ExtensionContext context) {
             MapWithAILayerInfo.setImageryLayersSites(null);
             AtomicBoolean finished = new AtomicBoolean();
-            MapWithAILayerInfo.getInstance().clear();
+            MapWithAILayerInfo.getInstance(); // Needs to be called prior to config.
+            Config.getPref().putList(MapWithAILayerInfo.CONFIG_PREFIX + "layers.default", Collections.emptyList());
             MapWithAILayerInfo.getInstance().load(false, () -> finished.set(true));
-            Awaitility.await().atMost(Durations.TEN_SECONDS).until(finished::get);
+            Awaitility.await().atMost(Durations.TEN_SECONDS)
+                    .until(() -> finished.get() && !MapWithAILayerInfo.getInstance().getLayers().isEmpty());
         }
 
         private static void resetMapWithAILayerInfo(ExtensionContext context) {

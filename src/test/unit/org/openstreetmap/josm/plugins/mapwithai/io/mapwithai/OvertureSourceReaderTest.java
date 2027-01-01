@@ -40,8 +40,10 @@ class OvertureSourceReaderTest {
 
     private static String theme(String theme, boolean tiles) {
         return "{\"type\":\"Catalog\",\"id\":\"" + theme + "\",\"links\":[{\"rel\":\"root\",\"href\":\"" + STAC
-                + "catalog.json\"}" + (tiles ? ",{\"rel\":\"pmtiles\",\"href\":\"https://tiles.overturemaps.org/2026-09-23.1/"
-                        + theme + ".pmtiles\",\"type\":\"application/vnd.pmtiles\"}" : "")
+                + "catalog.json\"}" + (tiles
+                        ? ",{\"rel\":\"pmtiles\",\"href\":\"https://tiles.overturemaps.org/2026-09-23.1/" + theme
+                                + ".pmtiles\",\"type\":\"application/vnd.pmtiles\"}"
+                        : "")
                 + "]}";
     }
 

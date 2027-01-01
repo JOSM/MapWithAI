@@ -224,8 +224,7 @@ public class OvertureSourceReader extends CommonSourceReader<List<MapWithAIInfo>
             if (metadata.containsKey("name") && metadata.get("name")instanceof JsonString name) {
                 info.setName(name.getString() + " - " + releaseId);
             }
-            if (metadata.containsKey("description")
-                    && metadata.get("description")instanceof JsonString description) {
+            if (metadata.containsKey("description") && metadata.get("description")instanceof JsonString description) {
                 info.setDescription(description.getString());
             }
         } catch (IOException ioException) {

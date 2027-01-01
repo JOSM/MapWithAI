@@ -131,9 +131,8 @@ public class MapWithAIRemoteControl extends RequestHandler.RawURLParseRequestHan
         final String br = "<br />";
         final StringBuilder sb = new StringBuilder();
 
-        sb.append(tr("Remote Control has been asked to load data from the API."))
-          .append(" (").append(url).append(')')
-          .append(br);
+        sb.append(tr("Remote Control has been asked to load data from the API.")).append(" (").append(url).append(')')
+                .append(br);
 
         if (Boolean.TRUE.equals(switchLayer) || switchLayer == null) {
             sb.append(tr("{0} will automatically switch layers.", MapWithAIPlugin.NAME));
@@ -143,13 +142,11 @@ public class MapWithAIRemoteControl extends RequestHandler.RawURLParseRequestHan
         sb.append(br);
 
         if (download != null) {
-            sb.append(tr("Data will be downloaded in {0}", download.toBBox().toStringCSV(",")))
-              .append(br);
+            sb.append(tr("Data will be downloaded in {0}", download.toBBox().toStringCSV(","))).append(br);
         }
 
         if (crop != null) {
-            sb.append(tr("Data will be cropped to {0}", crop.toBBox().toStringCSV(",")))
-              .append(br);
+            sb.append(tr("Data will be cropped to {0}", crop.toBBox().toStringCSV(","))).append(br);
         }
 
         sb.append(tr("There is a maximum addition of {0} objects at one time.", maxObj));
